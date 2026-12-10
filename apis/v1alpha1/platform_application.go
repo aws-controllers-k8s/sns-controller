@@ -43,12 +43,13 @@ type PlatformApplicationSpec struct {
 	// (Apple Push Notification Service), APNS_SANDBOX, and GCM (Firebase Cloud
 	// Messaging).
 	// +kubebuilder:validation:Required
-	Platform                  *string                                  `json:"platform"`
-	PlatformCredential        *string                                  `json:"platformCredential,omitempty"`
-	PlatformPrincipal         *string                                  `json:"platformPrincipal,omitempty"`
-	SuccessFeedbackRoleARN    *string                                  `json:"successFeedbackRoleARN,omitempty"`
-	SuccessFeedbackRoleRef    *ackv1alpha1.AWSResourceReferenceWrapper `json:"successFeedbackRoleRef,omitempty"`
-	SuccessFeedbackSampleRate *string                                  `json:"successFeedbackSampleRate,omitempty"`
+	Platform                    *string                                  `json:"platform"`
+	PlatformCredential          *string                                  `json:"platformCredential,omitempty"`
+	PlatformCredentialSecretRef *ackv1alpha1.SecretKeyReference          `json:"platformCredentialSecretRef,omitempty"`
+	PlatformPrincipal           *string                                  `json:"platformPrincipal,omitempty"`
+	SuccessFeedbackRoleARN      *string                                  `json:"successFeedbackRoleARN,omitempty"`
+	SuccessFeedbackRoleRef      *ackv1alpha1.AWSResourceReferenceWrapper `json:"successFeedbackRoleRef,omitempty"`
+	SuccessFeedbackSampleRate   *string                                  `json:"successFeedbackSampleRate,omitempty"`
 }
 
 // PlatformApplicationStatus defines the observed state of PlatformApplication

@@ -189,6 +189,9 @@ func (rm *resourceManager) sdkCreate(
 	if err != nil {
 		return nil, err
 	}
+	if err := rm.setPlatformCredentialFromSecret(ctx, desired, &input.Attributes); err != nil {
+		return nil, err
+	}
 
 	var resp *svcsdk.CreatePlatformApplicationOutput
 	_ = resp
@@ -298,6 +301,9 @@ func (rm *resourceManager) sdkUpdate(
 
 	input, err := rm.newSetAttributesRequestPayload(desired)
 	if err != nil {
+		return nil, err
+	}
+	if err := rm.setPlatformCredentialFromSecret(ctx, desired, &input.Attributes); err != nil {
 		return nil, err
 	}
 

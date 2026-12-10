@@ -113,6 +113,13 @@ func newResourceDelta(
 			delta.Add("Spec.PlatformCredential", a.ko.Spec.PlatformCredential, b.ko.Spec.PlatformCredential)
 		}
 	}
+	if ackcompare.HasNilDifference(a.ko.Spec.PlatformCredentialSecretRef, b.ko.Spec.PlatformCredentialSecretRef) {
+		delta.Add("Spec.PlatformCredentialSecretRef", a.ko.Spec.PlatformCredentialSecretRef, b.ko.Spec.PlatformCredentialSecretRef)
+	} else if a.ko.Spec.PlatformCredentialSecretRef != nil && b.ko.Spec.PlatformCredentialSecretRef != nil {
+		if *a.ko.Spec.PlatformCredentialSecretRef != *b.ko.Spec.PlatformCredentialSecretRef {
+			delta.Add("Spec.PlatformCredentialSecretRef", a.ko.Spec.PlatformCredentialSecretRef, b.ko.Spec.PlatformCredentialSecretRef)
+		}
+	}
 	if ackcompare.HasNilDifference(a.ko.Spec.PlatformPrincipal, b.ko.Spec.PlatformPrincipal) {
 		delta.Add("Spec.PlatformPrincipal", a.ko.Spec.PlatformPrincipal, b.ko.Spec.PlatformPrincipal)
 	} else if a.ko.Spec.PlatformPrincipal != nil && b.ko.Spec.PlatformPrincipal != nil {
