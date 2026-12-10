@@ -205,12 +205,21 @@ resources:
     is_arn_primary_key: true
     unpack_attributes_map:
       set_attributes_single_attribute: false
+    hooks:
+      sdk_create_post_build_request:
+        template_path: hooks/platform_application/sdk_create_post_build_request.go.tpl
+      sdk_update_post_build_request:
+        template_path: hooks/platform_application/sdk_update_post_build_request.go.tpl
     fields:
       PlatformCredential:
         is_attribute: true
+      # PlatformCredentialSecretRef reads the platform credential from a
+      # Kubernetes Secret instead of the plain-text PlatformCredential field.
+      # The hooks above put the Secret value into the PlatformCredential
+      # attribute of the Create and SetAttributes requests.
+      PlatformCredentialSecretRef:
+        type: string
         is_secret: true
-        compare:
-          is_ignored: true
       PlatformPrincipal:
         is_attribute: true
       EventEndpointCreated:

@@ -151,6 +151,8 @@ spec:
                   Messaging).
                 type: string
               platformCredential:
+                type: string
+              platformCredentialSecretRef:
                 description: |-
                   SecretKeyReference combines a k8s corev1.SecretReference with a
                   specific key within the referred-to Secret

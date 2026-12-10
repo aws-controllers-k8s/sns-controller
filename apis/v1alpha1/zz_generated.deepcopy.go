@@ -259,6 +259,11 @@ func (in *PlatformApplicationSpec) DeepCopyInto(out *PlatformApplicationSpec) {
 	}
 	if in.PlatformCredential != nil {
 		in, out := &in.PlatformCredential, &out.PlatformCredential
+		*out = new(string)
+		**out = **in
+	}
+	if in.PlatformCredentialSecretRef != nil {
+		in, out := &in.PlatformCredentialSecretRef, &out.PlatformCredentialSecretRef
 		*out = new(corev1alpha1.SecretKeyReference)
 		**out = **in
 	}
