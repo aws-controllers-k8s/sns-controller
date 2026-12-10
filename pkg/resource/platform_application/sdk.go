@@ -118,12 +118,6 @@ func (rm *resourceManager) sdkFind(
 	} else {
 		ko.Spec.FailureFeedbackRoleARN = nil
 	}
-	f5, ok := resp.Attributes["PlatformCredential"]
-	if ok {
-		ko.Spec.PlatformCredential = &f5
-	} else {
-		ko.Spec.PlatformCredential = nil
-	}
 	f6, ok := resp.Attributes["PlatformPrincipal"]
 	if ok {
 		ko.Spec.PlatformPrincipal = &f6
@@ -251,7 +245,13 @@ func (rm *resourceManager) newCreateRequestPayload(
 		attrMap["FailureFeedbackRoleArn"] = *r.ko.Spec.FailureFeedbackRoleARN
 	}
 	if r.ko.Spec.PlatformCredential != nil {
-		attrMap["PlatformCredential"] = *r.ko.Spec.PlatformCredential
+		tmpSecret, err := rm.rr.SecretValueFromReference(ctx, r.ko.Spec.PlatformCredential)
+		if err != nil {
+			return nil, ackrequeue.Needed(err)
+		}
+		if tmpSecret != "" {
+			attrMap["PlatformCredential"] = tmpSecret
+		}
 	}
 	if r.ko.Spec.PlatformPrincipal != nil {
 		attrMap["PlatformPrincipal"] = *r.ko.Spec.PlatformPrincipal
@@ -296,7 +296,7 @@ func (rm *resourceManager) sdkUpdate(
 		panic("Required field in SetAttributes input shape missing!")
 	}
 
-	input, err := rm.newSetAttributesRequestPayload(desired)
+	input, err := rm.newSetAttributesRequestPayload(ctx, desired)
 	if err != nil {
 		return nil, err
 	}
@@ -337,6 +337,7 @@ func (rm *resourceManager) requiredFieldsMissingFromSetAttributesInput(
 // newSetAttributesRequestPayload returns SDK-specific struct for the HTTP
 // request payload of the SetAttributes API call for the resource
 func (rm *resourceManager) newSetAttributesRequestPayload(
+	ctx context.Context,
 	r *resource,
 ) (*svcsdk.SetPlatformApplicationAttributesInput, error) {
 	res := &svcsdk.SetPlatformApplicationAttributesInput{}
@@ -358,7 +359,13 @@ func (rm *resourceManager) newSetAttributesRequestPayload(
 		attrMap["FailureFeedbackRoleArn"] = *r.ko.Spec.FailureFeedbackRoleARN
 	}
 	if r.ko.Spec.PlatformCredential != nil {
-		attrMap["PlatformCredential"] = *r.ko.Spec.PlatformCredential
+		tmpSecret, err := rm.rr.SecretValueFromReference(ctx, r.ko.Spec.PlatformCredential)
+		if err != nil {
+			return nil, ackrequeue.Needed(err)
+		}
+		if tmpSecret != "" {
+			attrMap["PlatformCredential"] = tmpSecret
+		}
 	}
 	if r.ko.Spec.PlatformPrincipal != nil {
 		attrMap["PlatformPrincipal"] = *r.ko.Spec.PlatformPrincipal

@@ -44,7 +44,7 @@ type PlatformApplicationSpec struct {
 	// Messaging).
 	// +kubebuilder:validation:Required
 	Platform                  *string                                  `json:"platform"`
-	PlatformCredential        *string                                  `json:"platformCredential,omitempty"`
+	PlatformCredential        *ackv1alpha1.SecretKeyReference          `json:"platformCredential,omitempty"`
 	PlatformPrincipal         *string                                  `json:"platformPrincipal,omitempty"`
 	SuccessFeedbackRoleARN    *string                                  `json:"successFeedbackRoleARN,omitempty"`
 	SuccessFeedbackRoleRef    *ackv1alpha1.AWSResourceReferenceWrapper `json:"successFeedbackRoleRef,omitempty"`

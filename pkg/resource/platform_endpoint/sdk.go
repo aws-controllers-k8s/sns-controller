@@ -241,7 +241,7 @@ func (rm *resourceManager) sdkUpdate(
 		panic("Required field in SetAttributes input shape missing!")
 	}
 
-	input, err := rm.newSetAttributesRequestPayload(desired)
+	input, err := rm.newSetAttributesRequestPayload(ctx, desired)
 	if err != nil {
 		return nil, err
 	}
@@ -282,6 +282,7 @@ func (rm *resourceManager) requiredFieldsMissingFromSetAttributesInput(
 // newSetAttributesRequestPayload returns SDK-specific struct for the HTTP
 // request payload of the SetAttributes API call for the resource
 func (rm *resourceManager) newSetAttributesRequestPayload(
+	ctx context.Context,
 	r *resource,
 ) (*svcsdk.SetEndpointAttributesInput, error) {
 	res := &svcsdk.SetEndpointAttributesInput{}

@@ -208,6 +208,9 @@ resources:
     fields:
       PlatformCredential:
         is_attribute: true
+        is_secret: true
+        compare:
+          is_ignored: true
       PlatformPrincipal:
         is_attribute: true
       EventEndpointCreated:

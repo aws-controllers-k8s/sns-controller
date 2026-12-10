@@ -7,7 +7,7 @@ api_directory_checksum: ba68e04968584e3f71b0bb0e149c0b461d1186fc
 api_version: v1alpha1
 aws_sdk_go_version: v1.34.0
 generator_config_info:
-  file_checksum: adad1877194957916d79677f501c404f1e030fb8
+  file_checksum: 717a5c2d5faa669989e7de3f828ef463cec31e5e
   original_file_name: generator.yaml
 last_modification:
   reason: API generation
